@@ -1,0 +1,13 @@
+{
+    "name": "KSA-GRF17 Auto",
+    "webodmMinVersion": "2.0.0",
+    "description": "Automatically configures KSA-GRF17 (Saudi Arabia Geodetic Reference Frame 2017) coordinate system for drone image processing. Detects UTM zone from image GPS data and injects the correct PROJ string.",
+    "version": "1.0.0",
+    "author": "CSDILA",
+    "email": "",
+    "repository": "",
+    "tags": ["ksa", "grf17", "saudi-arabia", "geodetic", "utm", "crs"],
+    "homepage": "",
+    "experimental": true,
+    "deprecated": false
+}

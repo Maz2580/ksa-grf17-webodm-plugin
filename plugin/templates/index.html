@@ -1,0 +1,56 @@
+{% extends "app/plugins/templates/base.html" %}
+{% block content %}
+<div style="max-width: 800px; margin: 0 auto; padding: 20px;">
+    <h2><i class="fa fa-globe"></i> KSA-GRF17 Auto Configuration</h2>
+
+    <div style="background: #f0f7f4; border: 1px solid #2d6a4f; border-radius: 8px; padding: 20px; margin: 20px 0;">
+        <h4>How It Works</h4>
+        <ol>
+            <li>Upload drone images as usual in WebODM</li>
+            <li>This plugin automatically reads the GPS coordinates from your images</li>
+            <li>It detects which UTM zone your project is in (36N - 40N)</li>
+            <li>It injects the correct KSA-GRF17 PROJ string into the processing options</li>
+            <li>Your output orthophoto and DSM will be in KSA-GRF17 coordinates</li>
+        </ol>
+    </div>
+
+    <h4>Available Zones</h4>
+    <table class="table table-bordered table-striped">
+        <thead>
+            <tr>
+                <th>Zone</th>
+                <th>EPSG</th>
+                <th>Coverage</th>
+                <th>PROJ String</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for zone_num, config in zones.items %}
+            <tr>
+                <td><strong>{{ zone_num }}N</strong></td>
+                <td>{{ config.epsg }}</td>
+                <td>{{ config.label }}</td>
+                <td><code style="font-size: 11px;">{{ config.proj }}</code></td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <h4>Transformation Parameters (EPSG:9383)</h4>
+    <table class="table table-bordered">
+        <tbody>
+            <tr><td>Datum</td><td>KSA-GRF17 (based on ITRF2014 at epoch 2017.0)</td></tr>
+            <tr><td>Ellipsoid</td><td>GRS 1980 (Semi-major axis: 6378137.0 m)</td></tr>
+            <tr><td>Translations (X,Y,Z)</td><td>0, 0, 0 metres</td></tr>
+            <tr><td>Rotations (rX,rY,rZ)</td><td>-8.393, 0.749, -10.276 milliarc-seconds</td></tr>
+            <tr><td>Scale</td><td>0 ppm</td></tr>
+            <tr><td>Method</td><td>Position Vector (EPSG:9606)</td></tr>
+        </tbody>
+    </table>
+
+    <div style="background: #fff3cd; border: 1px solid #ffc107; border-radius: 8px; padding: 15px; margin: 20px 0;">
+        <strong>Note:</strong> This transformation is valid at epoch 2017.00 and degrades by approximately 2.5 cm per year.
+        For high-precision work, consider epoch-specific corrections.
+    </div>
+</div>
+{% endblock %}
